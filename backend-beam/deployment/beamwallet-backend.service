@@ -1,0 +1,22 @@
+[Unit]
+Description=Beamwallet Backend (Node.js Express)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=www-data
+WorkingDirectory=/var/www/backend1
+Environment=NODE_ENV=production
+Environment=PORT=3001
+EnvironmentFile=/var/www/backend1/.env
+ExecStart=/usr/bin/node /var/www/backend1/server.js
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

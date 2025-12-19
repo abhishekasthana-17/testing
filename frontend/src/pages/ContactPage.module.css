@@ -1,0 +1,360 @@
+/* Styles for ContactPage */
+
+.contactPage {
+  max-width: 1200px;
+  padding: 2rem;
+}
+
+.heroSection {
+  text-align: left;
+  margin-bottom: 2rem;
+  margin-left: 160px;
+  margin-top: 70px;
+}
+
+.heroSection h1 {
+  font-size: 1.5rem;
+  color: var(--color-pink);
+  margin-bottom: 0.5rem;
+  font-weight: normal;
+}
+
+.formContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.formHeader {
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.contactHeading {
+  font-size: 2rem;
+  color: #000;
+  margin: 0;
+  font-weight: bold;
+}
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup label {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #000;
+}
+
+.required:after {
+  content: " *";
+  color: var(--color-pink);
+}
+
+.nameFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.radioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.radioOption {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.radioOption input[type="radio"] {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-pink);
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  width: 100%;
+}
+
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+textarea::placeholder {
+  color: #aaa;
+}
+
+.errorInput {
+  border-color: var(--color-pink);
+}
+
+.errorText {
+  color: var(--color-pink);
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.messageCounter {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 0.8rem;
+  color: #777;
+  margin-top: 0.25rem;
+}
+
+.warningText {
+  color: #e67e22;
+  font-weight: 500;
+}
+
+.errorMessage {
+  color: var(--color-pink);
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+.errorMessage p {
+  color: var(--color-pink);
+  margin: 0;
+  font-weight: 500;
+}
+
+.errorList {
+  color: var(--color-pink);
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.errorList li {
+  margin-bottom: 0.25rem;
+}
+
+.errorList li:last-child {
+  margin-bottom: 0;
+}
+
+.checkboxGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.checkbox input[type="checkbox"] {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-pink);
+}
+
+.link {
+  color: var(--color-pink);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 1rem;
+}
+
+.submitButton {
+  background-color: var(--color-pink);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-bottom: 100px;
+}
+
+.submitButton:hover {
+  opacity: 0.9;
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.successMessage {
+  text-align: left;
+  padding: 0;
+}
+
+.successMessage h3 {
+  color: #28a745;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+  .contactPage {
+    padding: 1.5rem;
+  }
+  
+  .heroSection {
+    margin-left: 80px;
+    margin-top: 50px;
+  }
+  
+  .contactHeading {
+    font-size: 1.8rem;
+  }
+  
+  .formContainer {
+    padding: 0 15px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .contactPage {
+    padding: 1rem;
+  }
+  
+  .heroSection {
+    margin-left: 20px;
+    margin-top: 30px;
+    text-align: center;
+  }
+  
+  .heroSection h1 {
+    font-size: 1.3rem;
+  }
+  
+  .contactHeading {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+  
+  .formContainer {
+    padding: 0 10px;
+  }
+  
+  .nameFields {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .radioGroup {
+    gap: 1rem;
+  }
+  
+  .radioOption {
+    padding: 0.5rem 0;
+  }
+  
+  .radioOption input[type="radio"] {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .radioOption label {
+    font-size: 0.95rem;
+  }
+  
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    padding: 1rem;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  .submitButton {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    margin-bottom: 50px;
+  }
+  
+  .checkbox input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .checkbox label {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .contactPage {
+    padding: 0.5rem;
+  }
+  
+  .heroSection {
+    margin-left: 10px;
+    margin-top: 20px;
+  }
+  
+  .heroSection h1 {
+    font-size: 1.2rem;
+  }
+  
+  .contactHeading {
+    font-size: 1.4rem;
+  }
+  
+  .formContainer {
+    padding: 0 5px;
+  }
+  
+  .contactForm {
+    gap: 1.2rem;
+  }
+  
+  .formGroup label {
+    font-size: 0.9rem;
+  }
+  
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    padding: 0.8rem;
+    font-size: 16px;
+  }
+  
+  .radioOption label {
+    font-size: 0.9rem;
+  }
+  
+  .submitButton {
+    padding: 0.9rem;
+    font-size: 1rem;
+  }
+  
+  .checkbox label {
+    font-size: 0.85rem;
+  }
+}

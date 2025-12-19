@@ -1,0 +1,44 @@
+.selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f4f6f8;
+  border-radius: 999px;
+  padding: 6px 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+
+.icon {
+  color: #69727D;
+  font-size: 18px;
+}
+
+.chevron {
+  color: #69727D;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+/* Compact react-select control inside the pill */
+.selectCompact :global(.country-select__control) {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  min-height: 30px;
+}
+
+.selectCompact :global(.country-select__value-container) {
+  padding: 0;
+}
+
+.selectCompact :global(.country-select__indicators) {
+  display: none; /* hide default dropdown/clear indicators */
+}
+
+.selectCompact :global(.country-select__single-value) {
+  margin: 0;
+}
+
+.selectCompact :global(.fi) {
+  font-size: 18px;
+}

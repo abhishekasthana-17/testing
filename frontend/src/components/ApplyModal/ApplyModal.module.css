@@ -1,0 +1,171 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.modal {
+  background: #ffffff;
+  width: 100%;
+  max-width: 560px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  position: relative;
+  padding: 24px;
+}
+
+.closeBtn {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  color: #888;
+}
+
+.title {
+  margin: 0 0 4px 0;
+  font-size: 24px;
+  color: #ff007f;
+}
+
+.subtitle {
+  margin: 0 0 16px 0;
+  color: #666;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.input,
+.file,
+.textarea {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.textarea { resize: vertical; }
+
+.instructionNote {
+  background-color: #fff0f6; /* light pink */
+  border: 1px solid var(--color-pink);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 10px auto; /* center and tighten spacing */
+  text-align: center;
+  width: max-content; /* expand to fit content */
+  display: inline-block; /* keep content on one line */
+}
+
+.instructionNote p {
+  margin: 0;
+  color: var(--color-charcoal);
+  font-size: 13px; /* more compact */
+  line-height: 1.4;
+  white-space: nowrap; /* force single line */
+}
+
+.instructionNote a {
+  color: var(--color-pink);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.instructionNote strong {
+  font-weight: 700;
+}
+
+.checkboxGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 8px 0;
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.checkbox input[type="checkbox"] {
+  margin-top: 3px;
+  cursor: pointer;
+}
+
+.checkbox label {
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .instructionNote {
+    width: 100%;
+    display: block;
+    text-align: left;
+    margin: 10px 0;
+  }
+  .instructionNote p {
+    white-space: normal;
+    line-height: 1.5;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 480px) {
+  .instructionNote {
+    padding: 8px 10px;
+  }
+  .instructionNote p {
+    font-size: 12px;
+  }
+}
+
+.submitBtn {
+  background: linear-gradient(135deg, #ff007f, #ff4fb3);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.error {
+  background: #ffe6ea;
+  color: #b00020;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.success {
+  background: #e6fff2;
+  color: #05603a;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}

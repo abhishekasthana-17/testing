@@ -1,0 +1,63 @@
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables (all folders)
+Beam-CMS/.env
+Beam-CMS/.env.*
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.*
+*.env
+
+# Backend-beam envs
+backend-beam/.env
+backend-beam/.env.*
+# Keep example envs
+!backend-beam/.env.example
+
+# But keep example env files
+!Beam-CMS/.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Logs
+logs
+*.log
+*.log.*
+backend-beam/server.log
+
+# Strapi tmp/cache (if Beam-CMS is Strapi)
+Beam-CMS/.tmp/
+Beam-CMS/.cache/
+Beam-CMS/build/
+
+# Large backups
+Beam-CMS/beam-cms-backup.tar.gz
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+
+# Google Cloud Service Account Credentials
+backend/utils/newsletter-credentials.json
+**/newsletter-credentials.json
+**/*credentials*.json
+!**/*.template.json
+
+# Frontend build output
+frontend/dist/
+
+# Private keys
+backend-beam/ssl/private.key
+**/*.key
+
+# Nested git metadata
+**/.git/

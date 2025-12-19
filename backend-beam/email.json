@@ -1,0 +1,7 @@
+{
+  "From": "participate@beamwallet.com",
+  "To": "abhishekasthanaofc@gmail.com",
+  "Subject": "Live Test Email from EC2",
+  "HtmlBody": "<h1>Hello Abhishek, this is a live test from EC2!</h1>",
+  "TextBody": "Hello Abhishek, this is a live test from EC2!"
+}

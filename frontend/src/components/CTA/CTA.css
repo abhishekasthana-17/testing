@@ -1,0 +1,214 @@
+/* CTA styles */
+
+/* CTA Banner Styles */
+.cta-banner {
+  width: 100%;
+  padding: 1.2rem;
+  color: white;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center; /* This is for horizontally */
+  align-items: center; /* This is for vertically */
+  position: relative;
+  z-index: 10;
+}
+
+/* Theme variations */
+.cta-theme-teal {
+  background: var(--color-teal);
+  background-image: url("../../assets/icons/linhas_header_fundo_azul.svg") ;
+  background-size: cover;
+}
+
+.cta-theme-teal .cta-button {
+  background-color: var(--color-pink);
+}
+
+.cta-theme-teal .cta-button:hover {
+  background-color: var(--color-charcoal);
+}
+
+.cta-theme-pink {
+  background: var(--color-pink);
+  background-image: url("../../assets/icons/linhas_header_fundo_azul.svg");
+  background-size: cover;
+}
+
+.cta-theme-pink .cta-button {
+  background-color: var(--color-teal);
+}
+
+.cta-theme-pink .cta-button:hover {
+  background-color: var(--color-charcoal);
+}
+/* END OF THEME VARIATIONS */
+
+.cta-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 85%;
+  max-width: 1200px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  gap: 1rem;
+  padding: 0 10px;
+}
+
+.cta-text {
+  font-family: var(--font-primary);
+  font-size: 1.7rem;
+  font-weight: 600;
+  text-align: center;
+  flex: 3;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  line-height: 1.7;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Icon Button Styles */
+.cta-icon-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  margin: 0;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.cta-icon-button:hover img {
+  transform: scale(1.05);
+  transition: transform 0.2s ease;
+}
+
+.cta-icon-image {
+  display: block; /* Prevents extra space below image */
+  width: 90px;
+  height: auto;
+}
+
+/* Regular Button Styles */
+.cta-button {
+  color: white;
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.9rem 0rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cta-button:hover {
+  transform: scale(1.03);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 1200px) {
+  .cta-text {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 0 15px; /* Add side margins to prevent text from touching edges */
+    max-width: 90%; /* Prevent text from being full width */
+    line-height: 1.7; /* Consistent with main styling */
+    white-space: normal; /* Allow text to wrap */
+    word-wrap: break-word; /* Ensure long words break properly */
+    letter-spacing: 0.5px; /* Add slight letter spacing */
+    padding: 5px 0; /* Add vertical padding */
+  }
+}
+
+@media (max-width: 768px) {
+  .cta-content {
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 95%;
+    padding: 0 15px;
+  }
+
+  .cta-text {
+    font-size: 1.3rem;
+    line-height: 1.7;
+    margin-bottom: 8px;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .cta-icon-button {
+    order: 2;
+    margin: 8px 0;
+  }
+
+  .cta-button {
+    order: 3;
+    margin-top: 8px;
+    width: auto;
+    padding: 0.8rem 2rem;
+  }
+
+  .cta-icon-image {
+    width: 150px;
+  }
+
+  /* Center the button */
+  .cta-button {
+    align-self: center;
+    text-align: center;
+    margin: 0 auto;
+    display: block;
+    width: auto; /* Now its letting the content determine width */
+    padding: 0.9rem 2.5rem; /* Increase horizontal padding */
+  }
+
+  .play-button {
+    width: 40px;
+    height: 40px;
+    top: 30%;
+    left: 30%;
+  }
+}
+
+/* Tablet-specific adjustments */
+@media (min-width: 481px) and (max-width: 768px) {
+  .cta-text {
+    line-height: 1.7; /* Consistent line height */
+    margin-bottom: 10px; /* Add bottom margin */
+    font-size: 1.4rem; /* Consistent with job card styling */
+    letter-spacing: 0.7px; /* More letter spacing for tablet */
+    padding: 8px 0; /* More vertical padding */
+  }
+  .play-button {
+    width: 40px;
+    height: 40px;
+    top: 30%;
+    left: 30%;
+  }
+}
+
+/* Add extra small device support */
+@media (max-width: 480px) {
+  .cta-text {
+    font-size: 1.2rem; /* Consistent with job card responsive styling */
+    max-width: 95%; /* Allow more width on very small screens */
+    margin: 0 10px; /* Smaller margins on very small screens */
+  }
+  .cta-button {
+    margin-bottom: 10px;
+  }
+
+  .play-button {
+    width: 40px;
+    height: 40px;
+    top: 30%;
+    left: 30%;
+  }
+}

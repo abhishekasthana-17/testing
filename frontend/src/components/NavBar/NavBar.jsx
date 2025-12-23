@@ -41,6 +41,7 @@ function NavBar() {
   const disableStrapiNav = envDisable || !usePlugin;
 
   // Fallback navigation structure
+  // Updated to match requested menu: Beam, Projects, For Consumers, Business Opportunities, Beam Shop
   const fallbackNavItems = [
     {
       id: 200,
@@ -48,19 +49,10 @@ function NavBar() {
       type: "WRAPPER",
       items: [
         { id: 214, title: "About Us", type: "INTERNAL", path: "/about-us" },
-        { id: 215, title: "Blog", type: "EXTERNAL", path: "https://www.blog.beamwallet.com/" },
-        {
-          id: 216,
-          title: "Recruitment",
-          type: "WRAPPER",
-          items: [
-            { id: 2161, title: "Careers", type: "INTERNAL", path: "/careers" },
-            { id: 2162, title: "Apply: Send us your CV", type: "INTERNAL", path: "/careers/apply" },
-          ],
-        },
-        { id: 217, title: "Help Center", type: "INTERNAL", path: "/help-center" },
-        { id: 218, title: "What We Offer", type: "INTERNAL", path: "/about-us" },
-        // Trimmed to match screenshot: remove Beam News, Investors, Contacts
+        { id: 219, title: "News", type: "INTERNAL", path: "/news" },
+        { id: 215, title: "Blog", type: "EXTERNAL", externalPath: "https://www.blog.beamwallet.com/" },
+        { id: 217, title: "Help", type: "INTERNAL", path: "/help" },
+        { id: 2161, title: "Careers", type: "INTERNAL", path: "/careers" },
       ],
     },
     {
@@ -68,22 +60,22 @@ function NavBar() {
       title: "Projects",
       type: "WRAPPER",
       items: [
-        { id: 101, title: "For Investors", type: "INTERNAL", path: "/investors-form" },
-        { id: 102, title: "Beam Token Info", type: "INTERNAL", path: "/technology-partnerships" },
-        { id: 103, title: "Buy Tokens", type: "INTERNAL", path: "/investors-form" },
+        { id: 101, title: "For Investors", type: "INTERNAL", path: "/for-investors" },
+        { id: 102, title: "Beam Token Info", type: "INTERNAL", path: "/beam-token-info" },
+        { id: 103, title: "Buy Token", type: "INTERNAL", path: "/buy-token" },
         {
           id: 110,
           title: "For Technology Partners",
           type: "WRAPPER",
           items: [
-            { id: 111, title: "The Role of Technology Partners", type: "INTERNAL", path: "/technology-partnerships" },
-            { id: 120, title: "Banks", type: "INTERNAL", path: "/banks" },
-            { id: 121, title: "Software Partners", type: "INTERNAL", path: "/software-partners" },
-            { id: 122, title: "Visionary Developers", type: "INTERNAL", path: "/visionary-developers" },
+            { id: 111, title: "The Role of Technology Partners", type: "INTERNAL", path: "/technology-partners/role" },
+            { id: 120, title: "Banks", type: "INTERNAL", path: "/technology-partners/banks" },
+            { id: 121, title: "Software Partners", type: "INTERNAL", path: "/technology-partners/software-partners" },
+            { id: 122, title: "Visionary Developers", type: "INTERNAL", path: "/technology-partners/visionary-developers" },
           ],
         },
         { id: 130, title: "Local Partners", type: "INTERNAL", path: "/local-partners" },
-        { id: 131, title: "Commercial Agents", type: "INTERNAL", path: "/local-partners" },
+        { id: 131, title: "Commercial Agents", type: "INTERNAL", path: "/commercial-agents" },
       ],
     },
     {
@@ -91,23 +83,24 @@ function NavBar() {
       title: "For Consumers",
       type: "WRAPPER",
       items: [
-        { id: 301, title: "Pay in Store", type: "INTERNAL", path: "/pay-in-store" },
-        { id: 302, title: "Pay Online", type: "INTERNAL", path: "/pay-online" },
+        { id: 301, title: "Pay in Store", type: "INTERNAL", path: "/for-consumers/pay-in-store" },
+        { id: 302, title: "Pay Online", type: "INTERNAL", path: "/for-consumers/pay-online" },
       ],
     },
     {
       id: 400,
-      title: "For Business",
+      title: "Business Opportunities",
       type: "WRAPPER",
       items: [
-        { id: 401, title: "Local Store", type: "INTERNAL", path: "/local-store" },
+        { id: 401, title: "Affiliate Program", type: "INTERNAL", path: "/business-opportunities/affiliate-program" },
+        { id: 402, title: "Agents", type: "INTERNAL", path: "/business-opportunities/agents" },
       ],
     },
     {
       id: 500,
       title: "Beam Shop",
       type: "EXTERNAL",
-      path: "https://shop.beamwallet.com",
+      externalPath: "https://shop.beamwallet.com",
     },
   ];
   

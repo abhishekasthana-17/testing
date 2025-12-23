@@ -43,6 +43,7 @@ module.exports = {
       'https://www.beamwallet.com',
       'http://localhost:3000',
       'https://beammainhost.vercel.app',
+      'https://arin-jade.vercel.app',
       'http://localhost:5173',
       'https://secureapi.beamwallet.com',
       ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL.replace(/\/$/, '')] : [])

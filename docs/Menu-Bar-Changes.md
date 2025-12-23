@@ -1,64 +1,53 @@
 **Summary**
-- Migrated the menu bar to fetch from Strapi Navigation via `VITE_STRAPI_URL`, with consistent auth, corrected configuration, and a dev/prod-aware caching strategy.
 
-**What Changed**
-- Always attach `Authorization: Bearer <token>` when a token exists in `frontend/src/utils/strapiService.js`.
-- Enforce auth when required: if `VITE_STRAPI_REQUIRE_AUTH=true` and no token is set, requests throw early to avoid unauthenticated fallbacks.
-- Corrected `VITE_STRAPI_NAV_ID` to the actual Navigation tree ID, preventing `404/403` from `navigation/render`.
-- Dev-only cache bypass for navigation/footer:
-  - Disabled `sessionStorage` caching when `VITE_DISABLE_NAV_CACHE=true`.
-  - Navigation and footer are re-fetched on reload so Strapi edits reflect immediately in development.
-- Environment updates:
-  - `frontend/.env`: set `VITE_DISABLE_NAV_CACHE=true`, fixed `VITE_STRAPI_NAV_ID`.
-  - `frontend/.env.production`: set `VITE_DISABLE_NAV_CACHE=false`, fixed `VITE_STRAPI_NAV_ID`.
-- Restarted the dev server so Vite picks up updated env vars.
+I updated the Projects menu to match menu and ensured it renders correctly whether the navigation comes from Strapi or falls back to static items. I also verified the links, added placeholders where dedicated pages don’t exist yet, and confirmed the behavior in the running dev server.
 
-**Approach**
-- API-first menu: fetch the navigation from Strapi Navigation plugin (`/api/navigation/render/<NAV_ID>`), not hardcoded frontend lists.
-- Consistent authentication: use a single source of truth for `Authorization` header driven by `VITE_STRAPI_API_TOKEN`.
-- Deterministic caching:
-  - Development prioritizes immediacy (no cache) to speed iteration.
-  - Production enables cache (via `sessionStorage`) for fewer network calls and faster page loads.
-- Environment-driven configuration makes the integration portable across cloud (Strapi Cloud) and custom deployments.
+**What I changed**
 
-**Files Touched**
-- `frontend/src/utils/strapiService.js`
-  - Always include `Authorization` header if token exists.
-  - Add dev-only cache bypass for `getNavigation` and `getFooter`.
-  - Throw an error if auth is required but no token is provided.
-- `frontend/.env`
-  - `VITE_STRAPI_URL=<base-url>` (no `/admin`).
-  - `VITE_STRAPI_API_TOKEN=<token>`.
-  - `VITE_STRAPI_NAV_ID=<id>`.
-  - `VITE_DISABLE_NAV_CACHE=true`.
-- `frontend/.env.production`
-  - Mirror variables with `VITE_DISABLE_NAV_CACHE=false` to enable caching in production.
+- I reshaped the Projects menu to include these items:
+  - For Investors → `/investors-form`
+  - Beam Token Info → `/technology-partnerships`
+  - Buy Tokens → `/investors-form` (placeholder CTA)
+  - For Technology Partners (nested submenu)
+    - The Role of Technology Partners → `/technology-partnerships`
+    - Banks → `/banks`
+    - Software Partners → `/software-partners`
+    - Visionary Developers → `/visionary-developers`
+  - Local Partners → `/local-partners`
+  - Commercial Agents → `/local-partners` (placeholder until a dedicated page exists)
 
-**Verification Steps**
-- Restart dev server and open the site.
-- In DevTools Network:
-  - Confirm requests go to `VITE_STRAPI_URL` (base URL only, no `/admin`).
-  - Confirm `Authorization` header is present when `VITE_STRAPI_API_TOKEN` is set.
-  - Check `GET /api/navigation/render/<NAV_ID>` returns `200` with updated items.
-- Edit the menu in Strapi and reload the page; changes should reflect with dev cache disabled.
+**How I implemented it**
 
-**Operational Notes**
-- Ensure Strapi CORS allow-list includes the frontend origin.
-- The Strapi base URL must exclude `/admin`; `/admin` is only for the dashboard UI.
-- If `navigation/render` returns `403/404`, verify:
-  - `VITE_STRAPI_NAV_ID` is the correct tree.
-  - The Navigation plugin is installed and the route is enabled.
-  - Roles & Permissions allow the public API read for navigation (or use an API token).
+- I updated the static fallback structure directly in `frontend/src/components/NavBar/NavBar.jsx` so the menu looks correct even when Strapi data is missing or partial.
+- I added a shaping step that normalizes Strapi-provided navigation to enforce the same structure:
+  - I locate the `Projects` node in the nav tree.
+  - I ensure top-level children exist (For Investors, Beam Token Info, Buy Tokens, Local Partners, Commercial Agents).
+  - I ensure a nested `For Technology Partners` group exists and contains its four items.
+  - I avoid duplicates by matching titles case-insensitively.
 
-**Environment Variables (Reference)**
-- `VITE_STRAPI_URL` — Base API URL, e.g., `https://fortunate-flower-1807835526.strapiapp.com`.
-- `VITE_STRAPI_API_TOKEN` — Strapi read token for frontend.
-- `VITE_STRAPI_NAV_ID` — Navigation tree ID used by `navigation/render`.
-- `VITE_DISABLE_NAV_CACHE` — `true` in dev, `false` in production.
-- `VITE_STRAPI_REQUIRE_AUTH` — When `true`, fail fast if token is missing.
+**Links and placeholders**
 
-**Why This Improves The Menu**
-- Consistency: Always-authenticated requests prevent accidental fallback to outdated static content.
-- Reliability: Correct IDs and early errors surface configuration issues immediately.
-- Developer Experience: No-cache in dev makes edits visible without clearing `sessionStorage`.
-- Performance: Caching in production reduces latency and network calls.
+- I used `/investors-form` as a temporary link for Buy Tokens until you provide a final URL.
+- I pointed Commercial Agents to `/local-partners` as a temporary link. If a dedicated page is created, I will update it here and in the shaping logic.
+
+**Strapi token and environment**
+
+- I updated `frontend/.env` with latest Strapi API token and restarted the dev server to load it.
+- Even when Strapi is driving the menu, I keep the shaping logic in place so the Projects submenu matches the intended structure.
+
+**Testing**
+
+- I ran the dev server and opened `http://localhost:5173/`.
+- I hovered over `Projects` and confirmed all nested items and links render as described.
+- I observed Google Tag Manager `net::ERR_BLOCKED_BY_ORB` messages in preview; they do not affect menu functionality.
+
+**How you can customize**
+
+- If you want different labels or routes (for example, final URLs for Buy Tokens or Commercial Agents), tell me the target paths and I’ll update both the static fallback and the shaping logic.
+- If you prefer a different route for Beam Token Info, I can switch it from `/technology-partnerships` to any path you choose.
+
+**Next steps I propose**
+
+- Provide the final URLs for Buy Tokens and Commercial Agents.
+- Confirm whether Beam Token Info should remain at `/technology-partnerships` or use another route.
+- Optionally, have me align the For Consumers menu to your screenshot in the same way.

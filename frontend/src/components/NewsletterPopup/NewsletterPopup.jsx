@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './NewsletterPopup.css';
 import logoBeam from '../../assets/images/logo_beam.png';
+import { apiUrl } from '../../utils/api';
+const CONSENT_LOG_DISABLED = ["1", "true", "yes"].includes(String(import.meta.env.VITE_DISABLE_CONSENT_LOG || "").toLowerCase());
 
 const NewsletterPopup = () => {
   const location = useLocation();
@@ -145,6 +147,31 @@ const NewsletterPopup = () => {
         if (response.ok) {
           const data = await response.json();
           console.log('Newsletter API success:', data);
+
+          // Log consent (marketing/newsletter) to backend
+          try {
+            if (CONSENT_LOG_DISABLED) {
+              throw new Error('consent_log_disabled');
+            }
+            const consentOverride = (import.meta.env.VITE_CONSENT_LOG_URL || '').trim();
+            const endpoint = consentOverride ? consentOverride.replace(/\/+$/, '') : apiUrl('/log-consent');
+
+            await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                consentGiven: true,
+                category: 'newsletter',
+                page: window.location?.pathname || '/',
+                email,
+                timestamp: new Date().toISOString(),
+              }),
+            });
+          } catch (e) {
+            if (import.meta.env.DEV) {
+              console.debug('Consent logging (newsletter success) failed:', e?.message || e);
+            }
+          }
           
           // Only show success message when data is actually saved
           setStatusMessage({
@@ -169,6 +196,31 @@ const NewsletterPopup = () => {
             type: 'error',
             message: errorData.message || 'Failed to subscribe. Please try again later.'
           });
+
+          // Optional: log non-consent outcome due to failure
+          try {
+            if (CONSENT_LOG_DISABLED) {
+              throw new Error('consent_log_disabled');
+            }
+            const consentOverride = (import.meta.env.VITE_CONSENT_LOG_URL || '').trim();
+            const endpoint = consentOverride ? consentOverride.replace(/\/+$/, '') : apiUrl('/log-consent');
+
+            await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                consentGiven: false,
+                category: 'newsletter',
+                page: window.location?.pathname || '/',
+                email,
+                timestamp: new Date().toISOString(),
+              }),
+            });
+          } catch (e) {
+            if (import.meta.env.DEV) {
+              console.debug('Consent logging (newsletter error) failed:', e?.message || e);
+            }
+          }
         }
         
       } catch (error) {

@@ -14,6 +14,7 @@ const isAllowedOrigin = (origin) => {
     /^https?:\/\/127\.0\.0\.1(:\d+)?$/i,
     /^https?:\/\/([^.]+\.)?cloudfront\.net(:\d+)?$/i,
     /^https?:\/\/[^/]+\.s3-website[.-][^/]+\.amazonaws\.com(:\d+)?$/i,
+    /^https?:\/\/([^.]+\.)?vercel\.app(:\d+)?$/i,
   ];
 
   return patterns.some((re) => re.test(origin));

@@ -1,8 +1,9 @@
 // Top-level imports
 import React, { useState, useEffect } from "react";
 import "./ConsentBanner.css";
+import { apiUrl } from "../../utils/api";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const CONSENT_LOG_DISABLED = ["1", "true", "yes"].includes(String(import.meta.env.VITE_DISABLE_CONSENT_LOG || "").toLowerCase());
 
 function ConsentBanner() {
   const [showBanner, setShowBanner] = useState(false);
@@ -30,12 +31,21 @@ function ConsentBanner() {
     });
 
     const payload = {
-      consent: consentValue,
+      consentGiven: consentValue === "accepted",
+      category: "cookie_banner",
+      page: window.location?.pathname || "/",
       timestamp: new Date().toISOString(),
     };
 
     try {
-      const response = await fetch(apiUrl('/log-consent'), {
+      if (CONSENT_LOG_DISABLED) {
+        return;
+      }
+      // Allow override for testing from Vercel or webhook collector
+      const consentOverride = (import.meta.env.VITE_CONSENT_LOG_URL || '').trim();
+      const endpoint = consentOverride ? consentOverride.replace(/\/+$/, '') : apiUrl('/log-consent');
+
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -45,7 +55,9 @@ function ConsentBanner() {
         throw new Error("Failed to log consent");
       }
     } catch (error) {
-      console.error("Error logging cookie consent:", error);
+      if (import.meta.env.DEV) {
+        console.debug("Consent logging (cookie banner) failed:", error?.message || error);
+      }
     }
   };
 
@@ -80,4 +92,3 @@ function ConsentBanner() {
 };
 
 export default ConsentBanner;
-import { apiUrl } from "../../utils/api";

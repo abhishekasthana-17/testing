@@ -75,12 +75,14 @@ try {
   console.log('✅ Alias mounted POST /api/contact');
 } catch {}
 
-// Remove consent route reference
-// try {
-//   const { handleConsentLog } = require('../controllers/consentController');
-//   router.post('/log-consent', handleConsentLog);
-//   console.log('✅ Alias mounted POST /api/log-consent');
-// } catch {}
+// ✅ Cookie consent logging endpoint
+try {
+  const { handleConsentLog } = require('../controllers/consentController');
+  router.post('/log-consent', handleConsentLog);
+  console.log('✅ Alias mounted POST /api/log-consent');
+} catch (err) {
+  console.warn('⚠️ Consent logging route not mounted:', err.message);
+}
 
 try {
   const { handleNewsletter, subscribe } = require('../controllers/newsletterController');
